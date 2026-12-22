@@ -41,7 +41,9 @@ export class ReleasesPage {
           month: item.month,
           year: item.year,
           releaseCode: item.releaseCode,
-          articles: this.getArticlesByRelease(item.releaseCode),
+          articles: this.getArticlesByRelease(item.releaseCode).sort((a, b) =>
+            a.title.localeCompare(b.title),
+          ),
           name: item.name,
           isDraft: item.isDraft,
           isPublished: item.isPublished,
@@ -70,6 +72,7 @@ export class ReleasesPage {
 
   getArticlesByRelease(code: ReleaseCode): ArticleAuthor[] {
     let articlesRelease: ArticleAuthor[] = [];
+    console.log('this.articlesApi.data()', this.articlesApi.data());
 
     this.articlesApi.data()?.articles?.map((item) => {
       if (item.releaseCode === code) {

@@ -35,7 +35,7 @@
                 <th>{{ i18n.releases.table.month }}</th>
                 <th>{{ i18n.releases.table.year }}</th>
                 <th>{{ i18n.releases.table.release }}</th>
-                <th>{{ i18n.releases.table.articles }}</th>
+                <th class="max-lg:hidden">{{ i18n.releases.table.articles }}</th>
               </tr>
             </thead>
             <tbody>
@@ -49,7 +49,7 @@
                         : ''
                     "
                   >
-                    <th>{{ release.index }}</th>
+                    <td>{{ release.index }}</td>
                     <td>{{ release.month | releaseMonth }}</td>
                     <td>{{ release.year }}</td>
                     <td
@@ -67,8 +67,45 @@
                     >
                       {{ release.name }}
                     </td>
-                    <td>
+                    <td class="max-lg:hidden">
                       <ul class="grid grid-cols-2 gap-2">
+                        @for (article of release.articles; track article.title) {
+                          <li
+                            class="hover:text-primary text-neutral cursor-pointer text-sm"
+                            (click)="
+                              navigateToArticleDetail(
+                                release.releaseCode,
+                                article.category,
+                                article.slug
+                              )
+                            "
+                          >
+                            <span class="font-semibold">{{
+                              article.title.length > 50
+                                ? article.title.slice(0, 50) + '...'
+                                : article.title
+                            }}</span
+                            >,
+                            <span class="italic">{{ article.author }}</span>
+                          </li>
+                        }
+                      </ul>
+                    </td>
+                  </tr>
+
+                  <tr
+                    class="max-lg:table-row lg:hidden"
+                    [ngClass]="
+                      release.releaseCode === releaseCodeSelected()
+                        ? 'text-secondary bg-green-50 hover:bg-green-50'
+                        : ''
+                    "
+                  >
+                    <td colspan="5">
+                      <span class="text-secondary text-base text-sm">{{
+                        i18n.releases.table.articles
+                      }}</span>
+                      <ul class="mt-2 flex flex-col gap-2">
                         @for (article of release.articles; track article.title) {
                           <li
                             class="hover:text-primary text-neutral cursor-pointer text-sm"
