@@ -20,6 +20,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideAppInitializer(() => {
       inject(SetInitReleaseService).releases;
+      inject(SetInitReleaseService).clearLocalStorage();
       inject(GoogleAnalyticsService).init();
     }),
     provideTanStackQuery(new QueryClient(), withDevtools()),

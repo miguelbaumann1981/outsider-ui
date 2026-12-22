@@ -4,7 +4,6 @@ import { ReleasesService } from '@/features/public/services';
 import { ReleaseLocalStorage } from '@/features/public/interfaces';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { lastValueFrom } from 'rxjs';
-import { staleTime } from '@/features/public/utils';
 
 @Service()
 export class SetInitReleaseService {
@@ -14,15 +13,19 @@ export class SetInitReleaseService {
   readonly releases = injectQuery(() => ({
     queryKey: ['releases'],
     queryFn: () => lastValueFrom(this.releasesService.getReleases()),
-    staleTime,
     refetchOnWindowFocus: true,
     refetchOnReconnect: true,
   }));
 
+  clearLocalStorage(): void {
+    this.localStorageService.removeItem('release');
+  }
+
   setInitReleaseLocalStorage(): void {
     const release: ReleaseLocalStorage = {
       code: this.releases.data()?.find((item) => item.isCurrentRelease)?.releaseCode ?? '',
-      isCurrent: true,
+      isCurrent:
+        this.releases.data()?.find((item) => item.isCurrentRelease)?.isCurrentRelease ?? false,
     };
     this.localStorageService.setItem('release', JSON.stringify(release));
   }
